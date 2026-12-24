@@ -949,7 +949,7 @@ function showEntry(options){
   login:['Вход по коду','Вставь личный код, который получил при создании профиля.','Войти'],
   code:['Сохрани личный код','Береги его как пароль. Кто знает код, может открыть и изменить твой профиль. Восстановить код по имени нельзя.','Перейти к занятиям'],
   name:['Как тебя называть?','Добавь имя или ник к своему профилю. Твой код останется прежним.','Сохранить имя'],
-  consent:['Делиться статистикой?','В этом профиле включён показ результатов автору. '+sharing,'Согласен, войти'],
+  consent:['',' '+sharing,'Войти'],
   admin:['Вход для автора','Введи личный ключ панели управления.','Открыть панель'],
   loading:['Загружаем материалы…',''],
   retry:['Не удалось войти','','Попробовать снова']
@@ -3056,7 +3056,7 @@ $('footer').innerHTML='<div class="wrap">'+(isAlgo?'АиСД · Алгоритм
 function modal(about){
  if(!about)return lookup()
  const dlg=document.createElement('dialog')
- dlg.innerHTML='<div class="flex"><h2>О материалах</h2><button class="square" aria-label="Закрыть">'+icon('cross')+'</button></div>'+ '<div class="copy">'+(isAlgo?'23 вопроса по осенней программе курса «Алгоритмы и структуры данных». В основе ответов — лекции 1–13. К каждому вопросу указаны исходная формулировка и номера лекций.<p>Примеры, тесты, задачи и дополнительные вопросы составлены для самопроверки. Сочетания вопросов в пробном экзамене случайные. Баллы за устный ответ ты выставляешь сам.</p>':'Пятнадцать учебных билетов составлены по разделам программы «Сетевой Физтех. Дискретная математика» за осень 2026 — зиму 2027. Нумерация соответствует темам программы. Точная формулировка вопросов на зачёте может отличаться.<p>Использованы конспекты лекций, учебные задачи, материалы семинаров и варианты 12 и 22 второй контрольной. Задания для самопроверки составлены для тренировки. Доказательства можно раскрыть под формулировкой.</p>')+'<p>Прогресс и закладки привязаны к личному коду. В «Моём прогрессе» можно включить или отключить показ результатов автору. Отзывы отправляются только по кнопке, без имени и без привязки к профилю.</p>'+(isAlgo?'':'<a class="link" href="https://pticaadun.github.io/mlidm-kr2/">К задачам КР № 2 →</a>')+'</div>'
+ dlg.innerHTML='<div class="flex"><h2>О материалах</h2><button class="square" aria-label="Закрыть">'+icon('cross')+'</button></div>'+ '<div class="copy">'+(isAlgo?'23 вопроса по осенней программе курса «Алгоритмы и структуры данных». В основе ответов — лекции 1–13. К каждому вопросу указаны исходная формулировка и номера лекций.<p>Примеры, тесты, задачи и дополнительные вопросы составлены для самопроверки. Сочетания вопросов в пробном экзамене случайные. Баллы за устный ответ ты выставляешь сам.</p>':'Пятнадцать учебных билетов составлены по разделам программы «Сетевой Физтех. Дискретная математика» за осень 2026 — зиму 2027. Нумерация соответствует темам программы. Точная формулировка вопросов на зачёте может отличаться.<p>Использованы конспекты лекций, учебные задачи, материалы семинаров и варианты 12 и 22 второй контрольной. Задания для самопроверки составлены для тренировки. Доказательства можно раскрыть под формулировкой.</p>')+'<p>Прогресс и закладки привязаны к личному коду. Отзывы отправляются только по кнопке, без имени и без привязки к профилю.</p>'+(isAlgo?'':'<a class="link" href="https://pticaadun.github.io/mlidm-kr2/">К задачам КР № 2 →</a>')+'</div>'
  document.body.append(dlg);dlg.querySelector('button').onclick=()=>dlg.close();dlg.onclose=()=>dlg.remove();dlg.showModal()
 }
 let category=0,term='',homeY=0
@@ -3960,7 +3960,7 @@ window.studyCloud=(()=>{
  }
  function paint(){
   const el=$('.cloud-line')
-  if(el)el.textContent=errText||(profile?(profile.sync?'Синхронизация включена':'Прогресс на этом устройстве')+(profile.shared&&(!isAlgo||profile.both)?' · Результаты видны автору':' · Результаты скрыты'):'Прогресс только на этом устройстве')
+  if(el)el.textContent=errText||(profile?(profile.sync?'Синхронизация включена':'Прогресс на этом устройстве')+(profile.shared&&(!isAlgo||profile.both)?' · ':' · '):'')
  }
  function changed(){
   if(!profile||internal||current==='admin')return
@@ -4127,9 +4127,9 @@ window.studyCloud=(()=>{
   const d=dialog('Профиль',
    '<p>Профиль <strong class="profile-name"></strong>. Настройки действуют для обоих предметов.</p>'+
    '<details class="own-code"><summary>Мой личный код '+icon('arrow')+'</summary><div class="cloud-box">Код открывает доступ к твоему профилю. Сохрани его перед выходом. На другом устройстве нажми «У меня есть код».<input class="code-field" readonly aria-label="Личный код"><button type="button" class="link" data-do="copy">Скопировать код</button></div></details>'+
-   '<form class="cloud-prefs"><label class="cloud-option"><input name="share" type="checkbox"><span><strong>Делиться результатами с автором</strong>Пупупу</span></label>'+
+   '<form class="cloud-prefs"><label class="cloud-option"><input name="share" type="checkbox"><span><strong>Ставить лосяру</strong>Пупупу</span></label>'+
    '<label class="cloud-field nick" hidden>Ник для статистики<input type="text" name="nickname" autocomplete="off" maxlength="40"></label>'+
-   '<p class="cloud-hint">Имя профиля и зашифрованный прогресс хранятся в Supabase. Если отключить показ результатов, статистика исчезнет из панели автора.</p>'+
+   '<p class="cloud-hint"></p>'+
    '<div class="buttons"><button class="btn primary" type="submit">Сохранить</button><button type="button" data-do="update" class="btn">'+icon('refresh')+'Обновить</button></div></form>'+
    '<div class="buttons"><button type="button" data-do="unlink" class="link">Выйти на этом устройстве</button></div>'+
    '<details><summary>Удаление профиля '+icon('arrow')+'</summary><div class="cloud-box">Код перестанет работать. Облачный прогресс и статистика будут удалены. Анонимные отзывы хранятся отдельно.<p><button class="link danger" data-do="erase">Удалить профиль</button></p></div></details>')
@@ -4146,7 +4146,7 @@ window.studyCloud=(()=>{
    if(opts.share&&!opts.name){message(d,'Введи ник для статистики.',true);return}
    busy(d,()=>exclusive(async()=>{
     await flush(p,true,opts);errText='';paint()
-    reopen(opts.share?'Сохранено. Статистика доступна автору.':'Сохранено. Статистика скрыта.')
+    reopen(opts.share?'Сохранено. Статистика доступна.':'Сохранено. Статистика скрыта.')
    }))
   }
   const action=(id,fn)=>{d.querySelector('[data-do='+id+']').onclick=fn}
