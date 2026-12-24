@@ -679,7 +679,7 @@ main:has(>.entry-page){padding:0}
 
 
 [data-subject=aisd]{--blue:#086d65;--primary:#087668;--tint:#dff5ee;--hero:#d9f3ea;--grid:#05765e16;--bg:#f4f8f8;--line:#dce7e6;--ink:#172e36;--sub:#50666e}
-[data-subject=aisd][data-theme=dark]{--blue:#75e3c9;--primary:#087b6e;--tint:#173d3c;--hero:#133738;--grid:#a9fff519;--bg:#0e191f;--paper:#16252c;--line:#2b4048;--ink:#edf8fb;--sub:#acc1c6}
+:root[data-subject=aisd][data-theme=dark],:root[data-theme=dark] .study-dash[data-subject=aisd]{--blue:#75e3c9;--primary:#087b6e;--tint:#173d3c;--hero:#133738;--grid:#a9fff519;--bg:#0e191f;--paper:#16252c;--line:#2b4048;--ink:#edf8fb;--sub:#acc1c6}
 .subject-tabs{display:flex;align-items:center;gap:6px;margin:0 auto 18px;padding:4px;width:fit-content;background:var(--paper);border:1px solid var(--line);border-radius:18px}
 .subject-tabs a{display:flex;align-items:center;justify-content:center;gap:11px;padding:7px 22px;min-width:175px;border-radius:13px;font-size:16px;line-height:1.28;font-weight:680;transition:background .16s}
 .subject-tabs a svg{height:34px;width:34px}
@@ -737,6 +737,104 @@ main:has(>.entry-page){padding:0}
  .entry-menu button{padding:13px}
 }
 @media print{.subject-tabs,.score-field,.mock>.flex,.mock>.btn{display:none}}
+
+
+
+/* Reading a task should not require opening another tab. */
+.task-code{display:block;min-width:0;margin:16px 0;background:var(--bg);border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.task-code figcaption{font-size:13px;font-weight:650;line-height:1.45;color:var(--blue);padding:10px 16px;border-bottom:1px solid var(--line)}
+.task-code pre{margin:0;padding:14px 16px;font:500 15px/1.53 Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2}
+.task-code+ .task-code{margin-top:-6px}
+.worked{padding:18px 20px;background:color-mix(in srgb,var(--tint) 42%,var(--paper));border-radius:0 12px 12px 0}
+.worked ol{padding:0;list-style:none;counter-reset:worked;margin:14px 0 0}
+.worked li{padding-left:37px;position:relative;counter-increment:worked;min-height:26px;margin-top:12px}
+.worked li::before{content:counter(worked);width:25px;height:25px;position:absolute;top:1px;left:0;display:grid;place-items:center;font-size:13px;line-height:1;border:1px solid var(--line);border-radius:50%;background:var(--paper);color:var(--accent,var(--blue));font-weight:680}
+.bar .progress-icon[aria-current],.bar .progress-icon:hover{background:var(--tint);color:var(--blue)}
+.cloud-tools>a{display:flex;align-items:center;color:var(--blue);font-weight:630;gap:7px;min-height:36px}
+.cloud-tools>a:hover,footer a:hover,.my-topic a:first-child:hover{text-decoration:underline}
+.my-progress{max-width:1000px}
+.my-title{display:flex;align-items:center;justify-content:space-between;gap:15px;margin:24px 0}
+.my-title .subject-tabs{margin:0;max-width:100%}
+.my-toolbar{font-size:15px}
+.my-overview,.my-topic{background:var(--paper);border:1px solid var(--line);border-radius:19px;box-shadow:var(--shadow)}
+.my-overview{padding:25px 28px}
+.my-metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.my-metric{display:flex;flex-direction:column;gap:5px;font-weight:590;font-size:15px}
+.my-metric strong{font-size:clamp(24px,3vw,34px);line-height:1.2;letter-spacing:-.03em;color:var(--blue)}
+.my-metric small,.my-overview p,.my-meta,.my-count{font-size:14px;color:var(--sub);font-weight:450}
+.my-positive strong,.my-done{color:var(--green)}
+.my-warning strong,.my-count span:nth-child(2){color:var(--red)}
+.my-rail,.my-strip{display:flex;gap:0;overflow:hidden;background:var(--line);height:9px;border-radius:4px;margin:22px 0 12px}
+.my-strip{background:none;gap:3px;margin:7px 0 0;height:7px}
+.my-strip i{background:var(--line);flex:1;border-radius:2px}
+.my-strip .correct,.my-rail i:first-child{background:var(--green)}
+.my-strip .wrong,.my-rail i:nth-child(2){background:var(--red)}
+.my-next{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--tint);padding:22px 28px;border-radius:18px;margin:18px 0 34px}
+.my-next h3{margin-top:5px}
+.my-next .small{color:var(--blue)}
+.my-next .buttons{margin:0;flex-shrink:0}
+.my-topics{display:grid;gap:10px}
+.my-topic{display:grid;align-items:center;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr) 135px;gap:28px;padding:18px 22px;border-radius:15px}
+.my-topic a{font-size:17px;font-weight:630;letter-spacing:-.02em}
+.my-topic .link{font-size:15px;justify-self:end}
+.my-meta,.my-done,.my-count{display:flex;align-items:center;gap:5px}
+.my-meta{flex-wrap:wrap;column-gap:13px;font-size:13px}
+.my-meta:has(>span:empty:only-child){display:none}
+.my-count{justify-content:space-between;font-size:13px;flex-wrap:wrap}
+.my-done{font-weight:610}
+@media(min-width:701px) and (max-width:860px){.bar .dic-btn span:last-child{display:none}.bar .dic-btn{width:37px;padding:0}.bar{grid-template-columns:auto 1fr auto}.bar nav{justify-self:center}}
+@media(max-width:780px){
+ .my-title,.my-next{align-items:flex-start;flex-direction:column}
+ .my-title{margin:20px 0 16px}
+ .my-metrics{grid-template-columns:repeat(2,1fr)}
+ .my-metric{gap:3px}
+ .my-overview,.my-next{padding:18px}
+ .my-next .buttons{flex-shrink:1}
+ .my-next h3{font-size:19px}
+ .my-topic{grid-template-columns:1fr auto;gap:12px;padding:16px}
+ .my-topic>div:first-child{grid-column:1/-1}
+ .my-topic>.link{font-size:14px}
+ .my-meta{margin-top:4px}
+ .my-metric small,.my-overview p{font-size:13px}
+ .my-toolbar a,.my-toolbar button{font-size:14px}
+}
+@media(max-width:700px){
+ .cloud-tools>a{gap:4px;line-height:1.2}
+ .task-code pre{font-size:13px;padding:12px}
+ .task-code figcaption{font-size:12px;padding:9px 12px}
+ .worked{padding:14px}
+ .worked li{padding-left:29px}
+ .worked li::before{width:21px;height:21px;font-size:12px}
+}
+@media(max-width:430px){
+ .cloud-tools button[data-cloud=feedback] svg{display:none}
+ .cloud-tools,.cloud-tools>a{font-size:13px;column-gap:6px}
+}
+@media(max-width:380px){
+ .bar .dic-btn span:last-child,.cloud-tools button svg{display:none}
+ .bar .dic-btn{width:36px;padding:0}
+ .my-topic{grid-template-columns:minmax(0,1fr)}
+ .my-topic>.link{justify-self:start}
+}
+
+
+.my-filters{margin-top:16px}
+.worked{scroll-margin-top:var(--sticky)}
+[data-act=worked]{text-align:left;gap:7px}
+.count-lab{margin:18px 0;background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:17px}
+.count-lab label{display:flex;align-items:center;gap:6px;margin:12px 0;font-weight:650;font-variant-numeric:tabular-nums}
+.count-lab input{flex:1;min-width:0;height:30px;accent-color:var(--primary)}
+.count-lab table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px;text-align:center;line-height:1.55}
+.count-lab :is(th,td){padding:6px 3px;border-bottom:1px solid var(--line)}
+.count-lab th{font-weight:550;color:var(--sub)}
+.count-lab tr:last-child td{background:var(--tint);color:var(--blue);font-weight:700}
+.count-lab div{font-weight:620;padding-top:12px;color:var(--blue)}
+@media(max-width:500px){
+ .count-lab{padding:10px}
+ .count-lab table{font-size:clamp(11px,3.2vw,14px)}
+ .count-lab .copy{margin:0}
+ .count-lab :is(th,td){padding:6px 2px}
+}
 
 
 .ss-stage{margin:14px auto 0;width:min(100%,440px);font-size:14px;font-variant-numeric:tabular-nums}
@@ -2661,8 +2759,8 @@ const dmStore='mlidm-zachet-2026-v1'+suffix,algStore='aisd-exam-2026-v1'+suffix
 const algorithmTags=['','O, Ω и Θ, сравнение роста','Вычитание и деление с остатком','Проверка простоты, факторизация, решето','Границы, инвариант и результат','Монотонность и квадратный корень','Выбор, вставки и пузырёк','Слияние и разбор рекурсии','Опорный элемент справа','Два встречных указателя','Обычная и устойчивая версии','SiftUp, SiftDown и Heapify','Вставка, извлечение и сортировка','Узлы, память и расширение массива','LIFO и FIFO на списках','Обходы, высота, поиск и удаление min и max','Три случая удаления узла','Приоритеты, разделение, вставка, удаление','Слияние, вставка и удаление','Вращения и поддержание высоты','Таблица НОП и восстановление','Динамика по последнему элементу','Минимальные окончания и бинпоиск','Делимые и неделимые предметы']
 const algoNames=['',...algoCourse.map(t=>t.title)]
 const subjectLogo='<svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#087e73"/><g stroke="white" fill="none" stroke-width="2.1"><path d="M20 14L11 24M20 14L29 24"/><circle cx="11" cy="27" r="4"/><circle cx="29" cy="27" r="4"/></g><circle cx="20" cy="12" r="5" fill="#ffe487"/></svg>'
-function subjectTabs(){
- return '<div class="subject-tabs" aria-label="Предмет"><a href="?course=mlidm#home" '+(!isAlgo?'aria-current="page"':'')+'>'+logo+'<span>МЛиДМ<small>Зачёт</small></span></a><a href="?course=aisd#home" '+(isAlgo?'aria-current="page"':'')+'>'+subjectLogo+'<span>АиСД<small>Экзамен</small></span></a></div>'
+function subjectTabs(page='home'){
+ return '<div class="subject-tabs" aria-label="Предмет"><a href="?course=mlidm#'+page+'" '+(!isAlgo?'aria-current="page"':'')+'>'+logo+'<span>МЛиДМ<small>Зачёт</small></span></a><a href="?course=aisd#'+page+'" '+(isAlgo?'aria-current="page"':'')+'>'+subjectLogo+'<span>АиСД<small>Экзамен</small></span></a></div>'
 }
 function algoArt(){
  const points=[[226,48,8],[130,124,4],[322,124,12],[74,208,2],[184,208,6],[272,208,10],[378,208,14]]
@@ -2715,7 +2813,7 @@ function renderExam(id){
  main.innerHTML='<div class="wrap narrow mock"><div class="flex"><a href="#oral" class="link">'+icon('back')+'К тренировкам</a><button class="link" data-act="exam">'+icon('shuffle',16)+'Новый билет</button></div><h1>Пробный экзамен</h1><p class="lead">Ответь вслух. Раскрой разбор, сравни ответ и поставь себе баллы. Дополнительные вопросы составлены для тренировки.</p>'+tasks.map((t,i)=>{
   const extra=i>=2,follow=extra?t.follow[(args[4]>>(i-2))&1]:null
   const solution=extra?'<div class="copy">'+fmt(follow.a)+'</div>':t.sections.map(section).join('').replace(/id="s(\d+)"/g,'id="exam'+i+'-$1"')
-  return '<section class="panel exam-task"><div class="small">'+(extra?'Дополнительный':'Основной')+' вопрос '+(i%2+1)+' · № '+pad(t.id)+'</div><h3>'+fmt(extra?follow.q:t.program)+'</h3><details class="exam-details"><summary>Сверить с ответом '+icon('arrow')+'</summary><div class="exam-content">'+solution+'<a class="link" href="#ticket/'+t.id+'">К теме '+pad(t.id)+' '+icon('right')+'</a></div></details><label class="score-field">Баллы '+(extra?'от −1 до 2':'от 0 до 3')+'<input autocomplete="off" type="text" inputmode="'+(extra?'text':'decimal')+'" placeholder="—" maxlength="10" aria-label="Баллы за часть '+(i+1)+'"></label></section>'
+  return '<section class="panel exam-task"><div class="small">'+(extra?'Дополнительный':'Основной')+' вопрос '+(i%2+1)+' · № '+pad(t.id)+'</div><h3>'+fmt(extra?follow.q:t.program)+'</h3>'+(extra?sourceContext('follow',t.id,t.follow.indexOf(follow)):'')+'<details class="exam-details"><summary>Сверить с ответом '+icon('arrow')+'</summary><div class="exam-content">'+solution+'<a class="link" href="#ticket/'+t.id+'">К теме '+pad(t.id)+' '+icon('right')+'</a></div></details><label class="score-field">Баллы '+(extra?'от −1 до 2':'от 0 до 3')+'<input autocomplete="off" type="text" inputmode="'+(extra?'text':'decimal')+'" placeholder="—" maxlength="10" aria-label="Баллы за часть '+(i+1)+'"></label></section>'
  }).join('')+'<div class="panel exam-result" role="status"></div><button class="btn primary" data-act="exam">'+icon('shuffle')+'Вытянуть другой билет</button></div>'
  const scores=$$('.score-field input'),box=$('.exam-result')
  function display(){
@@ -2740,6 +2838,163 @@ function renderExam(id){
 }
 function examLobby(){
  return '<section class="mock-intro"><div class="small">Два основных + два дополнительных</div><h2>Пробный экзамен</h2><p>За каждый основной вопрос можно получить от 0 до 3 баллов, за дополнительный — от −1 до 2. Можно ставить дробные баллы.</p><p><strong>Меньше 2 за два основных вместе — пересдача.</strong> Если порог пройден, складываем все четыре балла и округляем сумму до целого.</p><button class="btn primary" data-act="exam">'+icon('shuffle')+'Вытянуть билет</button></section>'
+}
+
+
+// Section numbers point into the live answer so edits to pseudocode are reflected everywhere.
+const codeReferences={
+ quiz:{
+  1:{3:[3]},2:{2:[1],4:[2]},3:{0:[1],1:[2]},
+  4:{0:[1],1:[1],2:[1],4:[1]},5:{1:[1],2:[1]},
+  6:{0:[3,4,5],2:[4],3:[5],4:[4]},7:{0:[0],1:[0],2:[2],4:[2]},
+  8:{0:[2],1:[2],2:[2],3:[2,3]},9:{0:[2],1:[2],3:[2],4:[2]},
+  10:{0:[2],1:[2],3:[2]},11:{2:[3]},12:{1:[1],2:[3],3:[3]},
+  13:{2:[1],4:[2]},14:{3:[1]},15:{3:[0],4:[4]},16:{3:[2]},
+  17:{0:[1],1:[1],3:[1]},18:{0:[1],1:[1],2:[1],3:[1],4:[3]},
+  19:{0:[0],1:[0],2:[1]},20:{2:[3],4:[2]},
+  21:{0:[2],2:[2],4:[2]},22:{0:[3],2:[3],3:[3]},23:{3:[3]}
+ },
+ practice:{
+  2:[2],3:[1],4:[1],5:[1],6:[3,5],7:[0],8:[2],9:[2],10:[2],11:[3,2],12:[1],13:[2],
+  14:[1,2],15:[1],16:[3],17:[1],18:[1],19:[0,3],20:[2],21:[2],22:[3],23:[3]
+ },
+ follow:{
+  2:{0:[2],1:[1,2]},3:{0:[2],1:[1]},4:{0:[1],1:[1]},5:{0:[0],1:[0]},
+  6:{1:[3,4,5]},7:{0:[2],1:[0]},8:{0:[2],1:[3]},9:{0:[2],1:[2]},
+  10:{1:[2]},11:{1:[2]},12:{0:[1],1:[2]},13:{1:[2]},14:{0:[0]},
+  15:{0:[3],1:[2]},16:{1:[3]},17:{0:[1],1:[3]},18:{1:[1]},
+  19:{0:[1]},20:{1:[2]},21:{0:[2],1:[2]},22:{0:[3],1:[3]},23:{0:[3],1:[3]}
+ },
+ oral:{4:[1],5:[1],6:[3,4,5],7:[0],8:[2],9:[2],10:[2],11:[3],12:[3],13:[2],14:[1,2],15:[1],16:[2],17:[1],18:[1],19:[1],20:[2],21:[2],22:[3],23:[3]}
+}
+function sourceContext(type,n,index,answered=false){
+ if(!isAlgo)return ''
+ const ref=codeReferences[type]?.[n],ids=Array.isArray(ref)?ref:ref?.[index]
+ if(!ids)return ''
+ const mode=type==='quiz'?n+':'+index:''
+ const blocks=ids.map(i=>{
+  const section=algoCourse[n-1].sections[i]
+  let code=section.code
+  if(!code)return ''
+  // Some tasks ask the learner to fill in a single missing instruction.
+  if(mode==='3:0')code=code.replace('d * d ≤ N','d * d < N')
+  if(mode==='6:4')code=code.replace('a[j - 1] > a[j]','a[j - 1] ≥ a[j]')
+  if(!answered){
+   if(mode==='4:1'||mode==='5:1')code=code.replace('L = M','?')
+   if(mode==='5:2')code=code.replace('while R - L > eps','while not (условие остановки)')
+  }
+  if(mode==='7:0'&&!answered)code=code.split('\n  while i < m\n')[0]+'\n  // Что сделать дальше?'
+  if(mode==='12:1')code=code.slice(code.lastIndexOf('\nSiftDownMax(')+1)
+  if(mode==='18:4')code=code.split('\n\n')[0]
+  if(mode==='13:2'){
+   code=code.slice(code.indexOf('Insert(i, x)'))
+   if(!answered)code=code.replace('u.next = p.next\n  p.next = u','?')
+  }
+  if(mode==='13:4'||type==='practice'&&n===13)code=code.split('\n\nPopBack')[0]
+  if(n===19&&i===0)code=code.slice(code.indexOf('Height(t)'))
+  if(n===15&&mode==='15:3')code=code.split('\n\n').at(-1)
+  const label=mode==='3:0'||mode==='6:4'?'Изменённый код':ids.length>1?section.title:'Псевдокод'
+  return '<figure class="task-code"><figcaption>'+escape(label)+'</figcaption><pre><code>'+escape(code)+'</code></pre></figure>'
+ }).join('')
+ return blocks
+}
+function workedExample(example){
+ const [intro,...steps]=example.split(/\n\s*\n/)
+ if(steps.length<2)return '<div class="example copy"><b>Пример</b>'+fmt(example)+'</div>'
+ return '<div class="example copy worked"><b>Пример по шагам</b>'+fmt(intro)+'<ol>'+steps.map(s=>'<li>'+fmt(s)+'</li>').join('')+'</ol></div>'
+}
+
+
+const progressIcon='<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" width="19" height="19"><path d="M4 20h16M6 16v-4m6 4V4m6 12V8"/></svg>'
+let progressFilter='all'
+function renderProgress(){
+ const data=cleanStudyProgress(state)
+ const ready=new Set(data.ready),good=new Set(data.mastered),bad=new Set(data.mistakes)
+ const total=allKeys.length,answered=good.size+bad.size
+ const unfinished=Object.keys(data.sessions).filter(k=>k!=='errors'||bad.size)
+ const pendingType=unfinished.includes(data.session?.type)?data.session.type:unfinished[0]
+ const url=t=>'#quiz/'+t+'/progress'
+ const rows=course.map(t=>{
+  const id=t.id,session=data.sessions[id],keys=t.quiz.map((q,i)=>id+':'+i)
+  const right=keys.filter(k=>good.has(k)).length,errors=keys.filter(k=>bad.has(k)).length
+  const best=data.best[id],bestTotal=data.bestTotal[id]||t.originalCount
+  const score=best!=null?'Лучшая попытка · '+best+' из '+bestTotal:''
+  const note=session?'На вопросе '+(session.index+1)+' из '+session.keys.length:score
+  return {id,done:ready.has(id),right,errors,keys,note,session}
+ })
+ const todo=rows.find(r=>!r.done)
+ const next=pendingType?[url(pendingType),'Продолжить тест',startLabel(pendingType)]:bad.size?[url('errors'),'Разобрать ошибки','Осталось исправить · '+bad.size]:todo?['#ticket/'+todo.id,'К теме',short[todo.id]]:[url('all'),'Смешанный тест','Все темы отмечены изученными']
+ const tabs=[['all','Все темы',()=>true],['wrong','С ошибками',r=>r.errors],['pending','Не изучены',r=>!r.done],['done','Изучены',r=>r.done]]
+ function card(caption,value,end,cls=''){
+  return '<div class="my-metric '+cls+'"><span>'+caption+'</span><strong>'+value+'</strong><small>'+end+'</small></div>'
+ }
+ const percentage=Math.round(100*ready.size/course.length)
+ main.innerHTML='<div class="wrap my-progress"><div class="flex my-toolbar"><a href="#home" class="link">'+icon('back',17)+'К темам</a><button class="link" data-cloud="settings">Настройки профиля</button></div>'+
+  '<div class="my-title"><h1>Мой прогресс</h1>'+subjectTabs('progress')+'</div>'+
+  '<section class="my-overview"><div class="my-metrics">'+
+  card('Изучено тем',ready.size+' из '+course.length,percentage+'% курса')+
+  card('Верно',good.size,'из '+total+' заданий','my-positive')+
+  card('К повторению',bad.size,'в тестах','my-warning')+
+  card('Без ответа',total-answered,'в тестах')+'</div>'+
+  '<div class="my-rail" aria-hidden="true"><i style="width:'+100*good.size/total+'%"></i><i style="width:'+100*bad.size/total+'%"></i></div>'+
+  '<p>По каждому заданию учитывается последний ответ. Исправленная ошибка переходит в «Верно». Изученные темы ты отмечаешь сам.</p></section>'+
+  '<div class="my-next"><div><div class="small">Что дальше</div><h3>'+escape(next[2])+'</h3></div><div class="buttons">'+
+  (bad.size&&next[0]!==url('errors')?'<a class="btn" href="'+url('errors')+'">Разобрать ошибки</a>':'')+
+  '<a class="btn primary" href="'+next[0]+'">'+next[1]+icon('right',17)+'</a></div></div>'+
+  '<h2>По темам</h2><div class="filters my-filters"></div><div class="my-topics"></div></div>'
+ const filters=$('.my-filters'),list=$('.my-topics')
+ function paint(){
+  filters.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.which===progressFilter)))
+  const filter=tabs.find(([key])=>key===progressFilter)[2]
+  list.innerHTML=rows.filter(filter).map(r=>{
+   const strip=r.keys.map(k=>'<i class="'+(good.has(k)?'correct':bad.has(k)?'wrong':'')+'"></i>').join('')
+   const tag=r.done?'<span class="my-done">'+icon('done',15)+'Изучено</span>':''
+   return '<div class="my-topic"><div><a href="#ticket/'+r.id+'">'+pad(r.id)+' · '+escape(short[r.id])+'</a><div class="my-meta">'+tag+'<span>'+r.note+'</span></div></div>'+
+     '<div><div class="my-count"><span>Верно '+r.right+' из '+r.keys.length+'</span>'+(r.errors?'<span>Ошибок · '+r.errors+'</span>':'')+'</div><div class="my-strip" aria-hidden="true">'+strip+'</div></div>'+
+     '<a class="link" href="'+url(r.id)+'">'+(r.session?'Продолжить':data.best[r.id]!=null?'Повторить':'Пройти тест')+icon('chev',16)+'</a></div>'
+  }).join('')||'<div class="empty">'+({wrong:'Сейчас нет ошибок для повторения.',pending:'Все темы уже отмечены изученными.',done:'Открой тему и нажми «Отметить изученным» в конце ответа.'})[progressFilter]+'</div>'
+ }
+ for(const [key,label,test] of tabs){
+  const b=document.createElement('button')
+  b.dataset.which=key;b.textContent=label+' · '+rows.filter(test).length
+  b.onclick=()=>{progressFilter=key;paint()}
+  filters.append(b)
+ }
+ paint()
+}
+
+
+function addStudyAids(topic){
+ const steps=$$('.reader .worked')
+ if(steps.length){
+  const marks=steps.map((el,i)=>{
+   const section=el.closest('section')
+   const caption=section.querySelector('h3').textContent.replace(/^\d{2}/,'')
+   return '<button data-act="worked" data-n="'+i+'">'+icon('book',15)+'Пример'+(steps.length>1?' · '+escape(caption):' по шагам')+'</button>'
+  }).join('')
+  for(const jump of $$('.jump-lab'))jump.insertAdjacentHTML('afterend',marks)
+ }
+ if(!isAlgo||topic.id!==1)return
+ const code=$('#s3 .algo-code')
+ if(!code||!code.textContent.includes('count = count + 1'))return
+ const el=document.createElement('div')
+ el.className='count-lab'
+ el.innerHTML='<h3>Как растёт count</h3><label>n = <output>4</output><input type="range" min="1" max="10" value="4" aria-label="Верхняя граница внешнего цикла"></label><table><thead><tr><th>i</th><th>Значения j</th><th>Прибавили</th><th>count</th></tr></thead><tbody></tbody></table><div aria-live="polite"></div>'
+ code.after(el)
+ const slider=el.querySelector('input')
+ const draw=()=>{
+  const size=+slider.value
+  let sum=0
+  const indices=Array.from({length:size},(_,i)=>i+1)
+  el.querySelector('output').textContent=size
+  el.querySelector('tbody').innerHTML=indices.map(i=>{
+   sum+=i
+   const values=i>4?'1, 2, …, '+i:indices.slice(0,i).join(', ')
+   return '<tr><td>'+i+'</td><td>'+values+'</td><td>+'+i+'</td><td>'+sum+'</td></tr>'
+  }).join('')
+  el.querySelector('div').textContent='count = '+indices.join(' + ')+(size>1?' = '+sum:'')
+ }
+ slider.oninput=draw;draw()
 }
 
 
@@ -2795,9 +3050,9 @@ function fmt(s){
  }).join('')
 }
 function head(active){
- $('header').innerHTML='<div class="wrap bar"><a class="brand" href="#home">'+(isAlgo?subjectLogo:logo)+subject+'</a><nav>'+[['home','book',isAlgo?'Вопросы':'Билеты'],['tests','test','Тесты'],['oral','mic',isAlgo?'Экзамен':'Устный зачёт']].map(([key,ico,title])=>'<a class="'+(active===key?'current':'')+'" href="#'+key+'">'+icon(ico)+title+'</a>').join('')+'</nav><div class="icons"><button class="square dic-btn" title="Обозначения" aria-label="Обозначения" data-act="dictionary"><span aria-hidden="true">∀</span><span>Знаки</span></button><button class="square" data-act="theme" title="Сменить тему" aria-label="Сменить тему">'+icon(state.theme==='dark'?'sun':'moon',21)+'</button></div></div>'
+ $('header').innerHTML='<div class="wrap bar"><a class="brand" href="#home">'+(isAlgo?subjectLogo:logo)+subject+'</a><nav>'+[['home','book',isAlgo?'Вопросы':'Билеты'],['tests','test','Тесты'],['oral','mic',isAlgo?'Экзамен':'Устный зачёт']].map(([key,ico,title])=>'<a class="'+(active===key?'current':'')+'" href="#'+key+'">'+icon(ico)+title+'</a>').join('')+'</nav><div class="icons">'+(active==='admin'?'':'<a class="square progress-icon" aria-label="Мой прогресс" title="Мой прогресс" href="#progress" '+(active==='progress'?'aria-current="page"':'')+'>'+progressIcon+'</a>')+'<button class="square dic-btn" title="Обозначения" aria-label="Обозначения" data-act="dictionary"><span aria-hidden="true">∀</span><span>Знаки</span></button><button class="square" data-act="theme" title="Сменить тему" aria-label="Сменить тему">'+icon(state.theme==='dark'?'sun':'moon',21)+'</button></div></div>'
 }
-$('footer').innerHTML='<div class="wrap">'+(isAlgo?'АиСД · Алгоритмы и структуры данных':'МЛиДМ · Дискретная математика')+' <button data-cloud="settings">Мой прогресс</button><button data-cloud="feedback">Оставить отзыв</button><button data-act="about">О материалах</button></div>'
+$('footer').innerHTML='<div class="wrap">'+(isAlgo?'АиСД · Алгоритмы и структуры данных':'МЛиДМ · Дискретная математика')+' <a href="#progress">Мой прогресс</a><button data-cloud="settings">Профиль</button><button data-cloud="feedback">Оставить отзыв</button><button data-act="about">О материалах</button></div>'
 function modal(about){
  if(!about)return lookup()
  const dlg=document.createElement('dialog')
@@ -2834,10 +3089,10 @@ function showGrid(){
  }).join('')||'<div class="empty">'+(category===5&&!term?'Нажми на значок закладки в углу карточки, чтобы добавить его сюда.':'Ничего не найдено. Попробуй другое слово.')+'<br><button data-act="reset" class="link">'+groups[0]+'</button></div>'
 }
 function section(t,index){
- return '<section id="s'+index+'" class="section"><h3><span>'+pad(index+1)+'</span>'+fmt(t.title)+'</h3><div class="copy">'+fmt(t.body)+'</div>'+(t.code?'<pre class="algo-code" tabindex="0"><code>'+escape(t.code)+'</code></pre>':'')+(t.proof?'<details class="proof"><summary>'+icon('book',17)+'Доказательство'+icon('arrow',17)+'</summary><div class="copy">'+fmt(t.proof)+'</div></details>':'')+(t.example?'<div class="example copy"><b>Пример</b>'+fmt(t.example)+'</div>':'')+'</section>'
+ return '<section id="s'+index+'" class="section"><h3><span>'+pad(index+1)+'</span>'+fmt(t.title)+'</h3><div class="copy">'+fmt(t.body)+'</div>'+(t.code?'<pre class="algo-code" tabindex="0"><code>'+escape(t.code)+'</code></pre>':'')+(t.proof?'<details class="proof"><summary>'+icon('book',17)+'Доказательство'+icon('arrow',17)+'</summary><div class="copy">'+fmt(t.proof)+'</div></details>':'')+(t.example?workedExample(t.example):'')+'</section>'
 }
 function practice(t){
- return t.practice.map((p,i)=>'<section class="section" id="s'+i+'"><div class="small">Задача '+(i+1)+(p.source?' · '+p.source:'')+'</div><div class="copy question">'+fmt(p.q)+'</div><details><summary>Подсказка '+icon('arrow')+'</summary><div class="copy">'+fmt(p.hint)+'</div></details><details><summary>Решение '+icon('arrow')+'</summary><div class="copy">'+fmt(p.a)+'</div></details></section>').join('')
+ return t.practice.map((p,i)=>'<section class="section" id="s'+i+'"><div class="small">Задача '+(i+1)+(p.source?' · '+p.source:'')+'</div><div class="copy question">'+fmt(p.q)+'</div>'+sourceContext('practice',t.id,i)+'<details><summary>Подсказка '+icon('arrow')+'</summary><div class="copy">'+fmt(p.hint)+'</div></details><details><summary>Решение '+icon('arrow')+'</summary><div class="copy">'+fmt(p.a)+'</div></details></section>').join('')
 }
 function selfCheck(t){return '<section class="section"><h3>Проверь себя устно</h3>'+t.oral.map(q=>'<div class="check">'+icon('mic',18)+'<span>'+fmt(q)+'</span></div>').join('')+'<a class="btn primary" href="'+oralUrl(t.id)+'">Репетиция ответа '+icon('right')+'</a></section>'}
 function ticket(t,mode){
@@ -2863,6 +3118,7 @@ function ticket(t,mode){
   else if(n!==1)renderExample($('#interactive'),n)
   $('aside .small').insertAdjacentHTML('afterend','<button class="jump-lab" data-act="demo">'+icon('grid',15)+'Интерактивный пример</button>')
   $('.mobile-plan>div').prepend($('.jump-lab').cloneNode(true))
+  addStudyAids(t)
  }
  if($('#venn'))renderVenn($('#venn'))
  if($('#pascal'))pascal(5,2)
@@ -2880,7 +3136,7 @@ function oral(t){
   return
  }
  main.innerHTML='<div class="wrap narrow g'+group(t.id)+'"><div class="flex">'+oralBack()+bookmark(t.id)+'</div><div class="panel"><div class="small">'+itemName+' '+pad(t.id)+'</div><h1>'+t.title+'</h1><p class="lead">'+(isAlgo?escape(t.program)+'<br>Объясни алгоритм, оцени время и память.':'Сформулируй ответ вслух. Обоснуй утверждения и приведи пример.')+'</p>'+
- t.oral.map((q,i)=>'<div class="prompt"><span class="num">'+(i+1)+'</span><div>'+fmt(q)+'</div></div>').join('')+
+ t.oral.map((q,i)=>'<div class="prompt"><span class="num">'+(i+1)+'</span><div>'+fmt(q)+'</div></div>').join('')+sourceContext('oral',t.id)+
  '<div class="buttons"><button class="btn primary" data-act="reveal">Сверить с ответом '+icon('arrow')+'</button><button class="btn" data-act="draw" data-n="'+t.id+'">Другой '+(isAlgo?'вопрос':'билет')+'</button></div></div>'+
  '<div id="answer" hidden><h2>Образец ответа</h2>'+t.sections.map(section).join('')+'<div class="panel"><h3>Как получилось?</h3><p class="lead">«Знаю» отметит тему изученной. «Повторить» добавит его в закладки и снимет отметку об изучении.</p><div class="buttons"><button class="btn primary" data-act="known" data-n="'+t.id+'">'+icon('done')+'Знаю</button><button class="btn" data-act="repeat" data-n="'+t.id+'">'+icon('save')+'Повторить</button></div></div></div></div>'
  markFormulas(t.id)
@@ -2909,6 +3165,7 @@ document.addEventListener('click',e=>{
    b.classList.toggle('primary',!on);b.setAttribute('aria-pressed',String(on))
    b.innerHTML=icon('done')+(on?'Изучено':'Отметить изученным');break
  }
+ case 'worked':$('.mobile-plan').open=false;$$('.reader .worked')[n]?.scrollIntoView();break
  case 'demo':$('.mobile-plan').open=false;$('#interactive,#venn')?.scrollIntoView();break
  case 'scroll':$('.mobile-plan').open=false;$('#s'+n)?.scrollIntoView();break
  case 'proofs':{
@@ -2940,7 +3197,7 @@ let printClosed=[]
 window.addEventListener('beforeprint',()=>{printClosed=$$('details:not([open])');printClosed.forEach(d=>d.open=true)})
 window.addEventListener('afterprint',()=>printClosed.forEach(d=>d.open=false))
 history.scrollRestoration='manual'
-let current='',lastView='',savedTicket=null,testsY=0,oralY=0
+let current='',lastView='',savedTicket=null,testsY=0,oralY=0,progressY=0
 function route(){
  if((location.hash==='#admin')!==!!entry.authorOnly){location.reload();return}
  $('dialog[open]')?.close()
@@ -2948,8 +3205,9 @@ function route(){
  const [v,id,mode]=location.hash.slice(1).split('/'),t=course[Number(id)-1]
  const here=location.hash||'#home'
  if(lastView==='#tests')testsY=scrollY
+ if(lastView==='#progress')progressY=scrollY
  if(lastView==='#oral')oralY=scrollY
- if((v==='quiz'||v==='oral'&&t)&&(current==='ticket'||lastView==='#tests'||lastView==='#oral')){
+ if((v==='quiz'||v==='oral'&&t)&&(current==='ticket'||lastView==='#tests'||lastView==='#oral'||lastView==='#progress')){
   if(current==='ticket')savedTicket={hash:lastView,el:main.firstElementChild,y:scrollY}
   if(!history.state?.from)history.replaceState({from:lastView},'')
  }
@@ -2962,10 +3220,11 @@ function route(){
   window.studyCloud.admin();window.scrollTo(0,0);return
  }
  if(v!=='quiz'&&v!=='oral')savedTicket=null
- current=v==='tests'||v==='quiz'?'tests':v==='oral'||v==='exam'&&isAlgo?'oral':v==='ticket'&&t?'ticket':'home'
+ current=v==='progress'?'progress':v==='tests'||v==='quiz'?'tests':v==='oral'||v==='exam'&&isAlgo?'oral':v==='ticket'&&t?'ticket':'home'
  head(current==='ticket'?'home':current)
- document.title=(current==='oral'?(isAlgo?'Устный экзамен':'Устный зачёт'):current==='tests'?'Тесты':t?t.title:isAlgo?'Вопросы к экзамену':'Билеты к зачёту')+' · '+subject
+ document.title=(current==='progress'?'Мой прогресс':current==='oral'?(isAlgo?'Устный экзамен':'Устный зачёт'):current==='tests'?'Тесты':t?t.title:isAlgo?'Вопросы к экзамену':'Билеты к зачёту')+' · '+subject
  if(current==='home'){home();if(v==='symbols')lookup()}
+ else if(current==='progress')renderProgress()
  else if(retained){
   main.replaceChildren(retained.el)
   const ready=state.ready.includes(t.id),btn=$('[data-act=ready]')
@@ -2979,17 +3238,18 @@ function route(){
  else if(v==='quiz'&&(Object.hasOwn(modes,id)||t))startQuiz(id)
  else tests()
  window.studyCloud?.route(v,t,mode)
- window.scrollTo(0,current==='home'?homeY:retained?retained.y:v==='tests'&&returning?testsY:here==='#oral'&&returning?oralY:0)
+ window.scrollTo(0,current==='home'?homeY:retained?retained.y:v==='tests'&&returning?testsY:here==='#oral'&&returning?oralY:here==='#progress'&&returning?progressY:0)
 }
 window.addEventListener('hashchange',route)
 
 const bank={}
-course.forEach(t=>t.quiz.forEach((v,i)=>bank[t.id+':'+i]={...v,n:t.id}))
+course.forEach(t=>t.quiz.forEach((v,i)=>bank[t.id+':'+i]={...v,n:t.id,idx:i}))
 const allKeys=Object.keys(bank), modes={all:'Смешанный тест',truth:'Верно или нет?',input:'Введи число',errors:'Работа над ошибками',full:'Весь курс'}
 const startLabel=n=>modes[n]||itemName+' '+pad(n)+' · '+short[+n]
 const quizUrl=(n,task)=>'#quiz/'+n+'/from/'+n+(task?'/practice':'')
 const quizOrigin=()=>location.hash.match(/^#quiz\/(?:\d+|errors)\/from\/([1-9]|1\d|2[0-3])(\/practice)?$/)
 function returnLink(){
+ if(location.hash.endsWith('/progress'))return '<a data-quiz-back class="link" href="#progress">'+icon('back')+'Мой прогресс</a>'
  const m=quizOrigin()
  const href=m?'#ticket/'+m[1]+(m[2]||''):'#tests'
  const label=m?(m[2]?'К задачам '+itemGen+' ':isAlgo?'К вопросу ':'К билету ')+pad(m[1]):'Все тесты'
@@ -3061,14 +3321,14 @@ function renderQuiz(){
  const top='<div class="wrap narrow quiz">'+returnLink()+'<h1>'+startLabel(type)+'</h1><div class="panel">'
  if(finished){
   main.innerHTML=top+'<div class="small">Результат</div><h2>Верно '+score+' из '+count+'</h2><p class="lead">'+(score===count?'Отлично! Попробуй теперь ответить вслух.':'Повтори темы, в которых были ошибки.')+'</p>'+
-  keys.map((k,j)=>choices[j]===0?'':'<details><summary><span>'+fmt(bank[k].q)+'</span>'+icon('arrow')+'</summary><div class="copy" data-source-ticket="'+bank[k].n+'">Правильный ответ — <b>'+fmt(correctText(bank[k]))+'</b><p>'+fmt(bank[k].why)+'</p><a class="link" href="#ticket/'+bank[k].n+'">' + (isAlgo?'К вопросу ':'К билету ')+bank[k].n+icon('right')+'</a></div></details>').join('')+
+  keys.map((k,j)=>choices[j]===0?'':'<details><summary><span>'+fmt(bank[k].q)+'</span>'+icon('arrow')+'</summary><div class="copy" data-source-ticket="'+bank[k].n+'">'+sourceContext('quiz',bank[k].n,bank[k].idx,true)+'Правильный ответ — <b>'+fmt(correctText(bank[k]))+'</b><p>'+fmt(bank[k].why)+'</p><a class="link" href="#ticket/'+bank[k].n+'">' + (isAlgo?'К вопросу ':'К билету ')+bank[k].n+icon('right')+'</a></div></details>').join('')+
   '<div class="buttons">'+(score<count?'<button data-act="retry" class="btn primary">Исправить ошибки</button>':'<a class="btn primary" href="'+(+type?(quizOrigin()?oralUrl(+type,!!quizOrigin()[2]):'#oral/'+type):'#oral')+'">'+(isAlgo?'Устный экзамен':'Устный зачёт')+'</a>')+(type!=='errors'?'<button data-act="again" class="btn">'+icon('refresh')+'Пройти ещё раз</button>':'')+'</div></div></div>'
   markFormulas(+type||0);return
  }
  const item=bank[keys[index]],pick=choices[index],answered=pick!=null
  const hint=isTruth(item)?'Верно ли утверждение?':isInput(item)?'Самостоятельный ответ':'Выбери один ответ'
  const result=pick===0?'Правильно':isInput(item)?'Правильный ответ — '+item.answer:'Ошибка'
- main.innerHTML=top+'<div class="flex small"><span>Вопрос '+(index+1)+' из '+count+'</span><span>Верно · '+score+'</span></div><div class="meter"><i style="width:'+(index+1)*100/count+'%"></i></div><p class="q-kind">' + itemName+' '+pad(item.n)+' · '+hint+'</p><h3 class="quizq">'+fmt(item.q)+'</h3>'+answerControls(item,s,pick)+
+ main.innerHTML=top+'<div class="flex small"><span>Вопрос '+(index+1)+' из '+count+'</span><span>Верно · '+score+'</span></div><div class="meter"><i style="width:'+(index+1)*100/count+'%"></i></div><p class="q-kind">' + itemName+' '+pad(item.n)+' · '+hint+'</p><h3 class="quizq">'+fmt(item.q)+'</h3>'+sourceContext('quiz',item.n,item.idx,answered)+answerControls(item,s,pick)+
  '<div role="status" id="feedback">'+(answered?'<div class="feedback copy '+(pick===0?'good':'bad')+'"><b>'+result+'</b>'+fmt(item.why)+'</div><div class="flex"><a class="link" href="#ticket/'+item.n+'">' + itemName+' '+pad(item.n)+'</a><button class="btn primary" data-act="next">'+(index===count-1?'Результат':'Дальше')+icon('right')+'</button></div>':'')+'</div></div></div>'
  markFormulas(item.n)
 }
@@ -3112,7 +3372,7 @@ function nextQuestion(){
  save();renderQuiz();window.scrollTo(0,0)
 }
 function retryQuiz(){
- const suffix=location.hash.match(/\/from\/\d+(?:\/practice)?$/)?.[0]||''
+ const suffix=location.hash.endsWith('/progress')?'/progress':location.hash.match(/\/from\/\d+(?:\/practice)?$/)?.[0]||''
  history.replaceState(history.state,'','#quiz/errors'+suffix)
  startQuiz('errors',true);scrollTo(0,0)
 }
@@ -3750,6 +4010,7 @@ window.studyCloud=(()=>{
   }
   Object.assign(state,next)
   localSave();updateUI(before)
+  if(current==='progress')renderProgress()
  }
  async function refresh(p,token,allowSettings=false){
   const r=await rpc('read',{token})
@@ -3841,7 +4102,7 @@ window.studyCloud=(()=>{
   d.setAttribute('aria-labelledby','cloud-title')
   d.innerHTML='<div class="flex"><h2 id="cloud-title">'+title+'</h2><button class="square cloud-close" aria-label="Закрыть">'+icon('cross')+'</button></div>'+content+'<p class="cloud-note" role="status"></p>'
   d.querySelector('.cloud-close').onclick=()=>d.close()
-  d.onclose=()=>{d.remove();if(['#progress','#feedback'].includes(location.hash))history.replaceState(null,'','#home')}
+  d.onclose=()=>{d.remove();if(['#feedback'].includes(location.hash))history.replaceState(null,'','#home')}
   document.body.append(d);d.showModal()
   return d
  }
@@ -3863,7 +4124,7 @@ window.studyCloud=(()=>{
  function settings(success=''){
   if(!profile||current==='admin')return
   const p=profile
-  const d=dialog('Мой прогресс',
+  const d=dialog('Профиль',
    '<p>Профиль <strong class="profile-name"></strong>. Настройки действуют для обоих предметов.</p>'+
    '<details class="own-code"><summary>Мой личный код '+icon('arrow')+'</summary><div class="cloud-box">Код открывает доступ к твоему профилю. Сохрани его перед выходом. На другом устройстве нажми «У меня есть код».<input class="code-field" readonly aria-label="Личный код"><button type="button" class="link" data-do="copy">Скопировать код</button></div></details>'+
    '<form class="cloud-prefs"><label class="cloud-option"><input name="share" type="checkbox"><span><strong>Делиться результатами с автором</strong>Пупупу</span></label>'+
@@ -3981,7 +4242,7 @@ window.studyCloud=(()=>{
  function homeTools(){
   const hero=$('.hero')
   if(!hero||$('.cloud-tools'))return
-  hero.insertAdjacentHTML('afterend','<div class="cloud-tools"><button data-cloud="settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 18H6a4.5 4.5 0 0 1-.7-8.95 6.7 6.7 0 0 1 12.9 1.15A4 4 0 0 1 18 18h-1M12 20V10m-3 3 3-3 3 3"/></svg>Мой прогресс</button><span class="cloud-line"></span><button data-cloud="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true"><path stroke-linejoin="round" d="M4 3h16q2 0 2 2v10q0 2-2 2h-9l-6 4v-4H4q-2 0-2-2V5q0-2 2-2Z"/><path d="M7 8h10M7 12h6"/></svg>Оставить отзыв</button></div>')
+  hero.insertAdjacentHTML('afterend','<div class="cloud-tools"><a href="#progress">'+progressIcon+'Мой прогресс</a><button data-cloud="settings"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 18H6a4.5 4.5 0 0 1-.7-8.95 6.7 6.7 0 0 1 12.9 1.15A4 4 0 0 1 18 18h-1M12 20V10m-3 3 3-3 3 3"/></svg>Профиль</button><span class="cloud-line"></span><button data-cloud="feedback"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" width="17" height="17" aria-hidden="true"><path stroke-linejoin="round" d="M4 3h16q2 0 2 2v10q0 2-2 2h-9l-6 4v-4H4q-2 0-2-2V5q0-2 2-2Z"/><path d="M7 8h10M7 12h6"/></svg>Оставить отзыв</button></div>')
 
   paint()
  }
@@ -3996,7 +4257,7 @@ window.studyCloud=(()=>{
    lastTicket=no
   }else{lastTicket=0;track()}
   if(initial){initial=false;background(true)}
-  if(v==='progress')settings()
+  if(v==='settings')settings()
   if(v==='feedback')feedback()
  }
  if(entry.restore&&profile){
