@@ -4146,7 +4146,7 @@ window.studyCloud=(()=>{
    if(opts.share&&!opts.name){message(d,'Введи ник для статистики.',true);return}
    busy(d,()=>exclusive(async()=>{
     await flush(p,true,opts);errText='';paint()
-    reopen(opts.share?'Сохранено. Статистика доступна.':'Сохранено. Статистика скрыта.')
+    reopen(opts.share?'Сохранено.':'Сохранено.')
    }))
   }
   const action=(id,fn)=>{d.querySelector('[data-do='+id+']').onclick=fn}
